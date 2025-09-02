@@ -4,8 +4,8 @@ import TabsPage from '../views/TabsPage.vue'
 
 const routes: Array<RouteRecordRaw> = [
   {
-    path: '/',
-    redirect: '/tabs/tab1'
+    path: '/login',
+    component: () => import('@/views/LoginPage.vue')
   },
   {
     path: '/tabs/',
@@ -13,7 +13,11 @@ const routes: Array<RouteRecordRaw> = [
     children: [
       {
         path: '',
-        redirect: '/tabs/tab1'
+        redirect: '/tabs/dashboard'
+      },
+      {
+        path: 'dashboard',
+        component: () => import('@/views/Dashboard.vue')
       },
       {
         path: 'tab1',
@@ -26,7 +30,11 @@ const routes: Array<RouteRecordRaw> = [
       {
         path: 'tab3',
         component: () => import('@/views/Tab3Page.vue')
-      }
+      },
+      {
+        path: 'tab3/main',
+        component: () => import('@/views/MainContent.vue')
+      },
     ]
   }
 ]
